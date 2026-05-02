@@ -1,0 +1,14 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from football_number.jersey_assignment import assign_all_jersey_numbers
+
+
+if __name__ == "__main__":
+    outputs = assign_all_jersey_numbers()
+    for output in outputs:
+        print(f"jersey assignments written to {output}")
